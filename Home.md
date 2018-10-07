@@ -13,7 +13,7 @@ This page include all steps needed to get a CI/CD using jenkins and docker tools
 
 `docker run -p 7070:8080 -p 50000:50000 -v jenkins_home:/var/jenkins_home -v /var/run/docker.sock:/var/run/docker.sock --privileged --name jenkins jenkins/jenkins:lts`
 
-2. 
+2. Give the right privileges and permissions to Jenkins user:
 
 ## WORKING ...
 * SU by default for to avoid the sudo command (Do that in host and container)
@@ -21,6 +21,14 @@ This page include all steps needed to get a CI/CD using jenkins and docker tools
 sudo groupadd docker
 sudo usermod -aG docker $USER
 
+* Change password to jenkins user:
+- Star with root
+docker exec -u root -it jenkins bash
+passwd jenkins
+
+- Naw with jenkins user: Give the permissions for docker.sock
+ls -l /var/run/docker.sock
+sudo chmod 666 /var/run/docker.sock
 
 
 
