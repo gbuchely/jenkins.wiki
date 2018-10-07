@@ -22,10 +22,12 @@ This page include all steps needed to get a CI/CD using jenkins and docker tools
 
 * Change password to jenkins user:
 - Star with root
+
 `docker exec -u root -it jenkins bash`
 `passwd jenkins`
 
-* With jenkins user, to give the file access to docker.sock
+* With jenkins user, to give the file access to docker.sock:
+
 `ls -l /var/run/docker.sock`
 `sudo chmod 666 /var/run/docker.sock`
 
