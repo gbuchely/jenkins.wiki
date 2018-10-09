@@ -32,7 +32,16 @@ This page include all steps needed to get a CI/CD using jenkins and docker tools
 `sudo chmod 666 /var/run/docker.sock`
 
 3. Install useful tools for jenkins provided by linux docker container:
+`apt-get update`
+- Curl
+
+`apt-get install curl`
+
+NodeJS
+
+`curl -sL https://deb.nodesource.com/setup_8.x | sudo -E bash -`
+`sudo apt-get install -y nodejs`
+** Also use plugin in Global Tool Configurations
 - Maven / Gradle
-- NodeJS
 
 
